@@ -149,6 +149,17 @@ body {
   /* ❌ sin borde */
 }
 
+/* 🔥 Todos los bloques de filtro ocupan toda la fila (como Moneda) */
+.filtros-grid > div {
+  grid-column: 1 / -1;
+}
+
+/* 🔥 Excepción: los bloques de precio se quedan en una sola columna
+   (Precio mínimo y Precio máximo, uno al lado del otro) */
+.filtros-grid > .filtro-precio {
+  grid-column: auto;
+}
+
 /* Elementos que deben ocupar toda la fila */
 .filtro-nombre {
   grid-column: span 2;
@@ -192,6 +203,11 @@ body {
     grid-column: 1 / -1 !important;          /* ✔ cada bloque ocupa toda la fila */
   }
 
+  /* En móvil los precios también ocupan toda la fila */
+  .filtros-grid > .filtro-precio {
+    grid-column: 1 / -1 !important;
+  }
+
   .catalogo-container {
     padding: 14px !important;                /* ✔ más compacto en móvil */
   }
@@ -203,7 +219,6 @@ body {
     grid-template-columns: 1fr !important;   /* ✔ una sola columna */
   }
 }
-
 
 /* --------------------------------------------------
    DETALLE DE JUEGO (PC)

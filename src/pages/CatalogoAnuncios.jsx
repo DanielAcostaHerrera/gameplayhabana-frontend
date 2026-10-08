@@ -26,27 +26,27 @@ export default function CatalogoAnuncios({ showToast }) {
 
   // Filtros definitivos (los que se usan en la query)
   const [filtros, setFiltros] = useState({
-    titulo: searchParams.get("titulo") || "",
-    moneda: searchParams.get("moneda") || "", 
+    // titulo: searchParams.get("titulo") || "",          // FILTRO COMENTADO
+    moneda: searchParams.get("moneda") || "",
     precioMin: searchParams.get("precioMin") || "",
     precioMax: searchParams.get("precioMax") || "",
     provincia: searchParams.get("provincia") || "",
     municipio: searchParams.get("municipio") || "",
     categoria: searchParams.get("categoria") || "",
     subcategoria: searchParams.get("subcategoria") || "",
-    fechaMin: searchParams.get("fechaMin") || "",
-    fechaMax: searchParams.get("fechaMax") || "",
+    // fechaMin: searchParams.get("fechaMin") || "",      // FILTRO COMENTADO
+    // fechaMax: searchParams.get("fechaMax") || "",      // FILTRO COMENTADO
   });
 
   // Filtros en edición (lo que el usuario escribe antes de pulsar Buscar)
   const [draftFiltros, setDraftFiltros] = useState(filtros);
 
   useEffect(() => {
-  const newPage = Number(searchParams.get("page")) || 1;
-  setTimeout(() => {
-    setPage(prev => (prev !== newPage ? newPage : prev));
-      }, 0);
-    }, [searchParams]);
+    const newPage = Number(searchParams.get("page")) || 1;
+    setTimeout(() => {
+      setPage(prev => (prev !== newPage ? newPage : prev));
+    }, 0);
+  }, [searchParams]);
 
   const handleChange = (campo, valor) => {
     setDraftFiltros(prev => ({ ...prev, [campo]: valor }));
@@ -54,12 +54,12 @@ export default function CatalogoAnuncios({ showToast }) {
 
   const aplicarFiltros = () => {
     // Validaciones básicas
-    if (draftFiltros.fechaMin && draftFiltros.fechaMax) {
-      if (new Date(draftFiltros.fechaMin) > new Date(draftFiltros.fechaMax)) {
-        alert("La fecha inicial debe ser menor o igual a la fecha final");
-        return;
-      }
-    }
+    // if (draftFiltros.fechaMin && draftFiltros.fechaMax) {          // VALIDACIÓN COMENTADA
+    //   if (new Date(draftFiltros.fechaMin) > new Date(draftFiltros.fechaMax)) {
+    //     alert("La fecha inicial debe ser menor o igual a la fecha final");
+    //     return;
+    //   }
+    // }
     if (draftFiltros.precioMin && draftFiltros.precioMax) {
       if (parseInt(draftFiltros.precioMin) > parseInt(draftFiltros.precioMax)) {
         alert("El precio mínimo no puede ser mayor que el máximo");
@@ -87,23 +87,23 @@ export default function CatalogoAnuncios({ showToast }) {
   };
 
   const query =
-    filtros.titulo ||
-    filtros.moneda || 
+    // filtros.titulo ||                                     // FILTRO COMENTADO
+    filtros.moneda ||
     filtros.precioMin ||
     filtros.precioMax ||
     filtros.provincia ||
     filtros.municipio ||
     filtros.categoria ||
-    filtros.subcategoria ||
-    filtros.fechaMin ||
-    filtros.fechaMax
+    filtros.subcategoria
+    // filtros.fechaMin ||                                   // FILTRO COMENTADO
+    // filtros.fechaMax                                      // FILTRO COMENTADO
       ? FILTRAR_ANUNCIOS
       : GET_ANUNCIOS;
 
   const variables = {
     page,
     limit,
-    titulo: filtros.titulo || null,
+    // titulo: filtros.titulo || null,                       // FILTRO COMENTADO
     moneda: filtros.moneda !== "" ? parseInt(filtros.moneda) : undefined,
     precioMin: filtros.precioMin !== "" ? parseInt(filtros.precioMin) : undefined,
     precioMax: filtros.precioMax !== "" ? parseInt(filtros.precioMax) : undefined,
@@ -111,22 +111,22 @@ export default function CatalogoAnuncios({ showToast }) {
     municipio: filtros.municipio !== "" ? parseInt(filtros.municipio) : undefined,
     categoria: filtros.categoria !== "" ? parseInt(filtros.categoria) : undefined,
     subcategoria: filtros.subcategoria !== "" ? parseInt(filtros.subcategoria) : undefined,
-    fechaMin: filtros.fechaMin || undefined,
-    fechaMax: filtros.fechaMax || undefined,
+    // fechaMin: filtros.fechaMin || undefined,              // FILTRO COMENTADO
+    // fechaMax: filtros.fechaMax || undefined,              // FILTRO COMENTADO
   };
 
   const reiniciarCatalogo = () => {
     const reset = {
-      titulo: "",
-      moneda: "", 
+      // titulo: "",                                          // FILTRO COMENTADO
+      moneda: "",
       precioMin: "",
       precioMax: "",
       provincia: "",
       municipio: "",
       categoria: "",
       subcategoria: "",
-      fechaMin: "",
-      fechaMax: "",
+      // fechaMin: "",                                        // FILTRO COMENTADO
+      // fechaMax: "",                                        // FILTRO COMENTADO
     };
     setFiltros(reset);
     setDraftFiltros(reset);
@@ -183,8 +183,8 @@ export default function CatalogoAnuncios({ showToast }) {
           borderRadius: 10,
         }}
       >
-        {/* Título */}
-        <div style={{ gridColumn: "1 / -1" }}>
+        {/* ===== FILTRO TÍTULO COMENTADO =====
+        <div className="filtro-nombre">
           <label style={{ color: "var(--color-text)" }}>Título</label>
           <input
             type="text"
@@ -198,106 +198,7 @@ export default function CatalogoAnuncios({ showToast }) {
             }}
           />
         </div>
-
-        {/* Moneda */}
-        <div style={{ gridColumn: "1 / -1" }}>
-          <label style={{ color: "var(--color-text)" }}>Moneda</label>
-          <Query query={GET_MONEDAS}>
-            {({ loading, error, data }) => {
-              if (loading)
-                return <p style={{ color: "var(--color-text)" }}>Cargando monedas…</p>;
-              if (error)
-                return <p style={{ color: "var(--color-text)" }}>Error cargando monedas</p>;
-              return (
-                <select
-                  value={draftFiltros.moneda}
-                  onChange={(e) => handleChange("moneda", e.target.value)}
-                  className="filtro-input"
-                  style={{
-                    border: "1px solid var(--color-border)",
-                    backgroundColor: "#fff",
-                    color: "var(--color-text)"
-                  }}
-                >
-                  <option value="">Seleccione moneda</option>
-                  {data.monedas.map((m) => (
-                    <option key={m.Id} value={m.Id}>
-                      {m.nombre}
-                    </option>
-                  ))}
-                </select>
-              );
-            }}
-          </Query>
-        </div>
-
-        {/* Precios (solo si hay moneda) */}
-        {draftFiltros.moneda !== "" && (
-          <>
-            <div>
-              <label style={{ color: "var(--color-text)" }}>Precio mínimo</label>
-              <input
-                type="text"
-                value={draftFiltros.precioMin}
-                onChange={(e) => handleChange("precioMin", e.target.value)}
-                onKeyDown={soloNumeros}
-                className="filtro-input"
-                style={{
-                  border: "1px solid var(--color-border)",
-                  backgroundColor: "#fff",
-                  color: "var(--color-text)"
-                }}
-              />
-            </div>
-
-            <div>
-              <label style={{ color: "var(--color-text)" }}>Precio máximo</label>
-              <input
-                type="text"
-                value={draftFiltros.precioMax}
-                onChange={(e) => handleChange("precioMax", e.target.value)}
-                onKeyDown={soloNumeros}
-                className="filtro-input"
-                style={{
-                  border: "1px solid var(--color-border)",
-                  backgroundColor: "#fff",
-                  color: "var(--color-text)"
-                }}
-              />
-            </div>
-          </>
-        )}
-
-        {/* Fechas */}
-        <div>
-          <label style={{ color: "var(--color-text)" }}>Fecha mínima</label>
-          <input
-            type="date"
-            value={draftFiltros.fechaMin}
-            onChange={(e) => handleChange("fechaMin", e.target.value)}
-            className="filtro-input"
-            style={{
-              border: "1px solid var(--color-border)",
-              backgroundColor: "#fff",
-              color: "var(--color-text)"
-            }}
-          />
-        </div>
-
-        <div>
-          <label style={{ color: "var(--color-text)" }}>Fecha máxima</label>
-          <input
-            type="date"
-            value={draftFiltros.fechaMax}
-            onChange={(e) => handleChange("fechaMax", e.target.value)}
-            className="filtro-input"
-            style={{
-              border: "1px solid var(--color-border)",
-              backgroundColor: "#fff",
-              color: "var(--color-text)"
-            }}
-          />
-        </div>
+        ===== FIN FILTRO TÍTULO COMENTADO ===== */}
 
         {/* Categoría + Subcategoría */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -366,6 +267,107 @@ export default function CatalogoAnuncios({ showToast }) {
             </>
           )}
         </div>
+
+        {/* Moneda */}
+        <div>
+          <label style={{ color: "var(--color-text)" }}>Moneda</label>
+          <Query query={GET_MONEDAS}>
+            {({ loading, error, data }) => {
+              if (loading)
+                return <p style={{ color: "var(--color-text)" }}>Cargando monedas…</p>;
+              if (error)
+                return <p style={{ color: "var(--color-text)" }}>Error cargando monedas</p>;
+              return (
+                <select
+                  value={draftFiltros.moneda}
+                  onChange={(e) => handleChange("moneda", e.target.value)}
+                  className="filtro-input"
+                  style={{
+                    border: "1px solid var(--color-border)",
+                    backgroundColor: "#fff",
+                    color: "var(--color-text)"
+                  }}
+                >
+                  <option value="">Seleccione moneda</option>
+                  {data.monedas.map((m) => (
+                    <option key={m.Id} value={m.Id}>
+                      {m.nombre}
+                    </option>
+                  ))}
+                </select>
+              );
+            }}
+          </Query>
+        </div>
+
+        {/* Precios (solo si hay moneda) */}
+        {draftFiltros.moneda !== "" && (
+          <>
+            <div className="filtro-precio">
+              <label style={{ color: "var(--color-text)" }}>Precio mínimo</label>
+              <input
+                type="text"
+                value={draftFiltros.precioMin}
+                onChange={(e) => handleChange("precioMin", e.target.value)}
+                onKeyDown={soloNumeros}
+                className="filtro-input"
+                style={{
+                  border: "1px solid var(--color-border)",
+                  backgroundColor: "#fff",
+                  color: "var(--color-text)"
+                }}
+              />
+            </div>
+
+            <div className="filtro-precio">
+              <label style={{ color: "var(--color-text)" }}>Precio máximo</label>
+              <input
+                type="text"
+                value={draftFiltros.precioMax}
+                onChange={(e) => handleChange("precioMax", e.target.value)}
+                onKeyDown={soloNumeros}
+                className="filtro-input"
+                style={{
+                  border: "1px solid var(--color-border)",
+                  backgroundColor: "#fff",
+                  color: "var(--color-text)"
+                }}
+              />
+            </div>
+          </>
+        )}
+
+        {/* ===== FILTROS FECHAS COMENTADOS =====
+        <div>
+          <label style={{ color: "var(--color-text)" }}>Fecha mínima</label>
+          <input
+            type="date"
+            value={draftFiltros.fechaMin}
+            onChange={(e) => handleChange("fechaMin", e.target.value)}
+            className="filtro-input"
+            style={{
+              border: "1px solid var(--color-border)",
+              backgroundColor: "#fff",
+              color: "var(--color-text)"
+            }}
+          />
+        </div>
+
+        <div>
+          <label style={{ color: "var(--color-text)" }}>Fecha máxima</label>
+          <input
+            type="date"
+            value={draftFiltros.fechaMax}
+            onChange={(e) => handleChange("fechaMax", e.target.value)}
+            className="filtro-input"
+            style={{
+              border: "1px solid var(--color-border)",
+              backgroundColor: "#fff",
+              color: "var(--color-text)"
+            }}
+          />
+        </div>
+        ===== FIN FILTROS FECHAS COMENTADOS ===== */}
 
         {/* Provincia + Municipio */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -480,7 +482,7 @@ export default function CatalogoAnuncios({ showToast }) {
             <>
               <div
                 className="anuncios-grid"
-                style={{                
+                style={{
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
                   gap: "20px"
