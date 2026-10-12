@@ -16,6 +16,11 @@ export function AuthProvider({ children }) {
             sessionStorage.setItem("auth", "1");
             return true;
         }
+        else if (user === "DavidMR" && pass === "David8108") {
+            setIsLogged(true);
+            sessionStorage.setItem("auth", "1");
+            return true;
+        }
         return false;
     }
 
