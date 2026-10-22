@@ -11,6 +11,8 @@ import {
   GET_MONEDAS,
   GET_ANUNCIOS,
 } from "../graphql";
+import { joinFotos, subirFotos } from "../fotos";
+import FotosSelector from "../components/FotosSelector";
 
 export default function InsertarAnuncio({ showToast }) {
   const navigate = useNavigate();
@@ -26,25 +28,7 @@ export default function InsertarAnuncio({ showToast }) {
   const [NombreAnunciante, setNombreAnunciante] = useState("");
   const [Celular, setCelular] = useState("");
   const [Fijo, setFijo] = useState("");
-  const [fileSeleccionado, setFileSeleccionado] = useState(null);
-
-  // Subir foto con nombre = título
-  const subirFoto = async (file, titulo) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("nombre", titulo.trim());
-
-    const res = await fetch("https://anuncios-backend.onrender.com/upload", {
-      method: "POST",
-      headers: {
-        Accept: "application/json", // ← IMPORTANTE para evitar error 400
-      },
-      body: formData,
-    });
-
-    const data = await res.json();
-    return data.url;
-  };
+  const [filesSeleccionados, setFilesSeleccionados] = useState([]);
 
   // Construcción del payload inicial (sin foto)
 const construirPayload = () => {
@@ -138,22 +122,10 @@ const construirPayload = () => {
           boxSizing: "border-box", 
         }}
       >
-        {/* Foto */}
-        <div className="detalle-portada insertar-portada" style={{ flex: 1 }}>
-          <label>Foto del anuncio:</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => setFileSeleccionado(e.target.files[0])}
-            style={{
-              backgroundColor: "#fff",
-              border: "1px solid var(--color-border)",
-              padding: 8,
-              borderRadius: 6,
-              width: "100%"
-            }}
-          />
-        </div>
+        <FotosSelector
+          files={filesSeleccionados}
+          onFilesChange={setFilesSeleccionados}
+        />
 
         <div className="detalle-info" style={{ flex: 2, display: "flex", flexDirection: "column", gap: 10 }}>
           <label>Título *</label>
@@ -456,18 +428,18 @@ const construirPayload = () => {
               if (!payload) return;
 
               try {
-                if (!fileSeleccionado) {
-                  showToast("Debe seleccionar una foto");
+                if (!filesSeleccionados.length) {
+                  showToast("Debe seleccionar al menos una foto");
                   return;
                 }
 
-                const fotoUrl = await subirFoto(fileSeleccionado, Titulo);
-                if (!fotoUrl) {
-                  showToast("Error subiendo la foto");
+                const fotoUrls = await subirFotos(filesSeleccionados, Titulo);
+                if (!fotoUrls) {
+                  showToast("Error subiendo las fotos");
                   return;
                 }
 
-                payload.Fotos = fotoUrl;
+                payload.Fotos = joinFotos(fotoUrls);
 
                 const res = await crearAnuncio({
                   variables: { data: payload },

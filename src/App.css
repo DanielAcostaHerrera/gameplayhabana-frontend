@@ -304,14 +304,132 @@ body {
   color: var(--color-text);
 }
 
-.ver-imagen img {
+.ver-imagen {
+  margin: 0 auto 20px auto;
   width: 100%;
-  height: auto;          /* mantiene proporción */
-  max-height: 450px;     /* un poco más grande que antes */
-  object-fit: contain;   /* muestra la imagen completa */
+}
+
+.foto-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.foto-carousel-detalle {
+  height: 450px;
+  border-radius: 10px;
+  background-color: var(--color-bg-alt);
+}
+
+.foto-carousel-detalle img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   border-radius: 10px;
   display: block;
-  margin: 0 auto 20px auto; /* centrada */
+}
+
+.foto-carousel-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: fill;
+  background-color: var(--color-bg-alt);
+  display: block;
+}
+
+.foto-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.foto-carousel-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.foto-carousel-btn:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.foto-carousel-btn.left {
+  left: 8px;
+}
+
+.foto-carousel-btn.right {
+  right: 8px;
+}
+
+.foto-carousel-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.foto-carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.foto-carousel-dot.active {
+  background: #fff;
+}
+
+.fotos-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+  width: 100%;
+}
+
+.fotos-preview-item {
+  position: relative;
+}
+
+.fotos-preview-item img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  display: block;
+}
+
+.fotos-preview-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(231, 76, 60, 0.95);
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 22px;
+  padding: 0;
 }
 
 /* Título y precio */

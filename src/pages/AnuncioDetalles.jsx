@@ -2,6 +2,7 @@ import { Query } from "react-apollo";
 import { GET_ANUNCIO, GET_PROVINCIAS, GET_MUNICIPIOS, GET_MONEDAS } from "../graphql";
 import "../App.css";
 import { useParams } from "react-router-dom";
+import FotoCarousel from "../components/FotoCarousel";
 
 export default function AnuncioDetalles() {
   const { id } = useParams();
@@ -47,9 +48,8 @@ export default function AnuncioDetalles() {
             }}
           >
 
-            {/* Imagen */}
             <div className="ver-imagen">
-              <img src={a.Fotos} alt={a.Titulo} />
+              <FotoCarousel fotos={a.Fotos} alt={a.Titulo} variant="detalle" />
             </div>
 
             {/* Título */}

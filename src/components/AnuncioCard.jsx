@@ -3,13 +3,14 @@ import { useAuth } from "../AuthContext";
 import { Mutation, Query } from "react-apollo";
 import { ELIMINAR_ANUNCIO } from "../mutations";
 import { GET_MONEDA } from "../graphql";
+import { borrarFotos, parseFotos } from "../fotos";
+import FotoCarousel from "./FotoCarousel";
 
 export default function AnuncioCard({ anuncio, showToast, from }) {
   const auth = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const fotoUrl = anuncio.Fotos;
 
   function handleEdit() {
     navigate(`/editar-anuncio/${anuncio.Id}`, {
@@ -37,19 +38,7 @@ export default function AnuncioCard({ anuncio, showToast, from }) {
           state={{ from }}
           style={{ textDecoration: "none", color: "inherit" }}
         >
-          <img
-            src={fotoUrl}
-            alt={anuncio.Titulo}
-            style={{
-              width: "100%",
-              height: 180,
-              objectFit: "fill",
-              backgroundColor: "var(--color-bg-alt)",
-              transition: "transform 0.2s, box-shadow 0.2s",
-              display: "block",
-            }}
-            loading="lazy"
-          />
+          <FotoCarousel fotos={anuncio.Fotos} alt={anuncio.Titulo} variant="card" />
 
           <Query query={GET_MONEDA} variables={{ Id: anuncio.Moneda }}>
             {({ loading, error, data }) => {
@@ -123,20 +112,12 @@ export default function AnuncioCard({ anuncio, showToast, from }) {
                     if (!window.confirm(`¿Eliminar el anuncio "${anuncio.Titulo}"?`)) return;
 
                     try {
-                      const tieneFoto = anuncio.Fotos && anuncio.Fotos.trim() !== "";
+                      const fotos = parseFotos(anuncio.Fotos);
 
-                      if (tieneFoto) {
-                        const fotoRes = await fetch(
-                          "https://anuncios-backend.onrender.com/upload/image",
-                          {
-                            method: "DELETE",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ url: anuncio.Fotos }),
-                          }
-                        );
-
-                        if (!fotoRes.ok) {
-                          showToast("Error eliminando la foto. No se eliminará el anuncio.");
+                      if (fotos.length) {
+                        const ok = await borrarFotos(fotos);
+                        if (!ok) {
+                          showToast("Error eliminando las fotos. No se eliminará el anuncio.");
                           return;
                         }
                       }

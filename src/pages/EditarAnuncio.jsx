@@ -11,6 +11,8 @@ import {
   GET_MONEDAS,
 } from "../graphql";
 import { ACTUALIZAR_ANUNCIO } from "../mutations";
+import { borrarFotos, joinFotos, parseFotos, subirFotos } from "../fotos";
+import FotosSelector from "../components/FotosSelector";
 
 export default function EditarAnuncio({ showToast }) {
   const navigate = useNavigate();
@@ -27,39 +29,9 @@ export default function EditarAnuncio({ showToast }) {
   const [NombreAnunciante, setNombreAnunciante] = useState("");
   const [Celular, setCelular] = useState("");
   const [Fijo, setFijo] = useState("");
-  const [FotoActual, setFotoActual] = useState("");
-  const [fileSeleccionado, setFileSeleccionado] = useState(null);
-
-  // Subir foto con nombre = título
-  const subirFoto = async (file, titulo) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("nombre", titulo.trim());
-
-    const res = await fetch("https://anuncios-backend.onrender.com/upload", {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-      },
-      body: formData,
-    });
-
-    const data = await res.json();
-    return data.url;
-  };
-
-  // Borrar foto anterior
-  const borrarFoto = async (url) => {
-    const res = await fetch(
-      "https://anuncios-backend.onrender.com/upload/image",
-      {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url }),
-      }
-    );
-    return res.ok;
-  };
+  const [fotosOriginales, setFotosOriginales] = useState([]);
+  const [fotosExistentes, setFotosExistentes] = useState([]);
+  const [filesNuevos, setFilesNuevos] = useState([]);
 
   // Cargar datos del anuncio en los estados
   const cargarDatos = (a) => {
@@ -74,7 +46,10 @@ export default function EditarAnuncio({ showToast }) {
     setNombreAnunciante(a.NombreAnunciante);
     setCelular(a.Celular || "");
     setFijo(a.Fijo || "");
-    setFotoActual(a.Fotos);
+    const fotos = parseFotos(a.Fotos);
+    setFotosOriginales(fotos);
+    setFotosExistentes(fotos);
+    setFilesNuevos([]);
   };
 
 
@@ -134,7 +109,7 @@ export default function EditarAnuncio({ showToast }) {
       Fijo: Fijo.trim() || null,
       NombreAnunciante: NombreAnunciante.trim(),
       FechaActualizacion: new Date().toISOString(),
-      Fotos: FotoActual, // se actualiza si se cambia la foto
+      Fotos: joinFotos(fotosExistentes),
     };
 
     return payload;
@@ -193,38 +168,14 @@ export default function EditarAnuncio({ showToast }) {
               boxSizing: "border-box", 
             }}
           >
-            {/* FOTO */}
-            <div className="detalle-portada insertar-portada" style={{ flex: 1 }}>
-              <label>Foto del anuncio:</label>
-
-              {FotoActual && (
-                <img
-                  src={FotoActual}
-                  alt="Foto actual"
-                  style={{
-                    width: "100%",
-                    maxHeight: 250,
-                    objectFit: "fill",
-                    marginBottom: 10,
-                    borderRadius: 6,
-                    border: "1px solid var(--color-border)"
-                  }}
-                />
-              )}
-
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => setFileSeleccionado(e.target.files[0])}
-                style={{
-                  backgroundColor: "#fff",
-                  border: "1px solid var(--color-border)",
-                  padding: 8,
-                  borderRadius: 6,
-                  width: "100%"
-                }}
-              />
-            </div>
+            <FotosSelector
+              existentes={fotosExistentes}
+              onQuitarExistente={(url) =>
+                setFotosExistentes((prev) => prev.filter((f) => f !== url))
+              }
+              files={filesNuevos}
+              onFilesChange={setFilesNuevos}
+            />
 
             {/* INFORMACIÓN */}
             <div
@@ -527,22 +478,35 @@ export default function EditarAnuncio({ showToast }) {
                       if (!payload) return;
 
                       try {
-                        // Si se seleccionó nueva foto
-                        if (fileSeleccionado) {
-                          const ok = await borrarFoto(FotoActual);
-                          if (!ok) {
-                            showToast("Error eliminando la foto anterior");
-                            return;
-                          }
-
-                          const nuevaUrl = await subirFoto(fileSeleccionado, Titulo);
-                          if (!nuevaUrl) {
-                            showToast("Error subiendo la nueva foto");
-                            return;
-                          }
-
-                          payload.Fotos = nuevaUrl;
+                        if (!fotosExistentes.length && !filesNuevos.length) {
+                          showToast("Debe mantener al menos una foto");
+                          return;
                         }
+
+                        const eliminadas = fotosOriginales.filter(
+                          (url) => !fotosExistentes.includes(url)
+                        );
+                        if (eliminadas.length) {
+                          const ok = await borrarFotos(eliminadas);
+                          if (!ok) {
+                            showToast("Error eliminando fotos de Cloudinary");
+                            return;
+                          }
+                        }
+
+                        let nuevasUrls = [];
+                        if (filesNuevos.length) {
+                          nuevasUrls = await subirFotos(filesNuevos, Titulo);
+                          if (!nuevasUrls) {
+                            showToast("Error subiendo las nuevas fotos");
+                            return;
+                          }
+                        }
+
+                        payload.Fotos = joinFotos([
+                          ...fotosExistentes,
+                          ...nuevasUrls,
+                        ]);
 
                         // Actualizar anuncio con refetchQueries
                         const res = await actualizarAnuncio({
