@@ -17,6 +17,7 @@ export const CREAR_ANUNCIO = gql`
       Celular
       Fijo
       FechaActualizacion
+      Disponible
     }
   }
 `;
@@ -38,6 +39,7 @@ export const ACTUALIZAR_ANUNCIO = gql`
       Celular
       Fijo
       FechaActualizacion
+      Disponible
     }
   }
 `;

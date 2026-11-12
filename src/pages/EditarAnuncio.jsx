@@ -13,6 +13,8 @@ import {
 import { ACTUALIZAR_ANUNCIO } from "../mutations";
 import { borrarFotos, joinFotos, parseFotos, subirFotos } from "../fotos";
 import FotosSelector from "../components/FotosSelector";
+import DisponibleToggle from "../components/DisponibleToggle";
+import { muestraDisponible, valorDisponible } from "../disponible";
 
 export default function EditarAnuncio({ showToast }) {
   const navigate = useNavigate();
@@ -32,6 +34,7 @@ export default function EditarAnuncio({ showToast }) {
   const [fotosOriginales, setFotosOriginales] = useState([]);
   const [fotosExistentes, setFotosExistentes] = useState([]);
   const [filesNuevos, setFilesNuevos] = useState([]);
+  const [Disponible, setDisponible] = useState(true);
 
   // Cargar datos del anuncio en los estados
   const cargarDatos = (a) => {
@@ -46,6 +49,7 @@ export default function EditarAnuncio({ showToast }) {
     setNombreAnunciante(a.NombreAnunciante);
     setCelular(a.Celular || "");
     setFijo(a.Fijo || "");
+    setDisponible(a.Disponible !== false);
     const fotos = parseFotos(a.Fotos);
     setFotosOriginales(fotos);
     setFotosExistentes(fotos);
@@ -110,6 +114,7 @@ export default function EditarAnuncio({ showToast }) {
       NombreAnunciante: NombreAnunciante.trim(),
       FechaActualizacion: new Date().toISOString(),
       Fotos: joinFotos(fotosExistentes),
+      Disponible: valorDisponible(Categoria, Subcategoria, Disponible),
     };
 
     return payload;
@@ -254,6 +259,7 @@ export default function EditarAnuncio({ showToast }) {
                       onChange={(e) => {
                         setCategoria(e.target.value);
                         setSubcategoria("");
+                        setDisponible(true);
                       }}
                       style={{
                         backgroundColor: "#fff",
@@ -288,7 +294,13 @@ export default function EditarAnuncio({ showToast }) {
                       <select
                         className="input-dark"
                         value={Subcategoria}
-                        onChange={(e) => setSubcategoria(e.target.value)}
+                        onChange={(e) => {
+                          const siguiente = e.target.value;
+                          setSubcategoria(siguiente);
+                          if (!muestraDisponible(Categoria, siguiente)) {
+                            setDisponible(true);
+                          }
+                        }}
                         style={{
                           backgroundColor: "#fff",
                           border: "1px solid var(--color-border)",
@@ -308,6 +320,10 @@ export default function EditarAnuncio({ showToast }) {
                   }}
                 </Query>
               </>
+
+              {muestraDisponible(Categoria, Subcategoria) && (
+                <DisponibleToggle value={Disponible} onChange={setDisponible} />
+              )}
 
               {/* Provincia */}
               <label>Provincia</label>

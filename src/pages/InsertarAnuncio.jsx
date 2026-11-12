@@ -13,6 +13,8 @@ import {
 } from "../graphql";
 import { joinFotos, subirFotos } from "../fotos";
 import FotosSelector from "../components/FotosSelector";
+import DisponibleToggle from "../components/DisponibleToggle";
+import { muestraDisponible, valorDisponible } from "../disponible";
 
 export default function InsertarAnuncio({ showToast }) {
   const navigate = useNavigate();
@@ -29,6 +31,7 @@ export default function InsertarAnuncio({ showToast }) {
   const [Celular, setCelular] = useState("");
   const [Fijo, setFijo] = useState("");
   const [filesSeleccionados, setFilesSeleccionados] = useState([]);
+  const [Disponible, setDisponible] = useState(true);
 
   // Construcción del payload inicial (sin foto)
 const construirPayload = () => {
@@ -89,6 +92,7 @@ const construirPayload = () => {
 
     NombreAnunciante: NombreAnunciante.trim(),
     FechaActualizacion: new Date().toISOString(),
+    Disponible: valorDisponible(Categoria, Subcategoria, Disponible),
   };
 
   return payload;
@@ -200,6 +204,7 @@ const construirPayload = () => {
                   onChange={(e) => {
                     setCategoria(e.target.value);
                     setSubcategoria("");
+                    setDisponible(true);
                   }}
                   style={{
                     backgroundColor: "#fff",
@@ -235,7 +240,13 @@ const construirPayload = () => {
                     <select
                       className="input-dark"
                       value={Subcategoria}
-                      onChange={(e) => setSubcategoria(e.target.value)}
+                      onChange={(e) => {
+                        const siguiente = e.target.value;
+                        setSubcategoria(siguiente);
+                        if (!muestraDisponible(Categoria, siguiente)) {
+                          setDisponible(true);
+                        }
+                      }}
                       style={{
                         backgroundColor: "#fff",
                         border: "1px solid var(--color-border)",
@@ -255,6 +266,10 @@ const construirPayload = () => {
                 }}
               </Query>
             </>
+          )}
+
+          {muestraDisponible(Categoria, Subcategoria) && (
+            <DisponibleToggle value={Disponible} onChange={setDisponible} />
           )}
 
           {/* Provincia */}

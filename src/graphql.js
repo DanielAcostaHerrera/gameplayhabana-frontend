@@ -20,6 +20,7 @@ export const GET_ANUNCIO = gql`
       Celular
       Fijo
       FechaActualizacion
+      Disponible
     }
   }
 `;

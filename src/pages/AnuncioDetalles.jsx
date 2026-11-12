@@ -3,6 +3,7 @@ import { GET_ANUNCIO, GET_PROVINCIAS, GET_MUNICIPIOS, GET_MONEDAS } from "../gra
 import "../App.css";
 import { useParams } from "react-router-dom";
 import FotoCarousel from "../components/FotoCarousel";
+import { muestraDisponible } from "../disponible";
 
 export default function AnuncioDetalles() {
   const { id } = useParams();
@@ -54,6 +55,16 @@ export default function AnuncioDetalles() {
 
             {/* Título */}
             <h2 className="ver-titulo">{a.Titulo}</h2>
+
+            {muestraDisponible(a.Categoria, a.IdSubcategoria) && (
+              <p
+                className={`disponible-estado ${
+                  a.Disponible !== false ? "disponible-si" : "disponible-no"
+                }`}
+              >
+                {a.Disponible !== false ? "Disponible" : "No Disponible"}
+              </p>
+            )}
 
             {/* Precio + moneda */}
             <Query query={GET_MONEDAS}>
