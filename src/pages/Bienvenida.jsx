@@ -18,11 +18,17 @@ export default function Bienvenida() {
       </div>
 
       <h1>Gameplay Habana</h1>
+
       <p className="bienvenida-texto">
-        Tu tienda de videojuegos en La Habana. Aquí encontrarás juegos de
-        distintas consolas, con su portada, año de lanzamiento y sinopsis para
-        que elijas con calma. Entra en el catálogo de tu consola y descubre
-        todo lo que tenemos para ti.
+        ¡Bienvenidos a GamePlay Habana! Somos una tienda especializada en
+        videojuegos, tecnología y entretenimiento digital, con más de 15 años
+        de experiencia en la industria.
+      </p>
+
+      <p className="bienvenida-texto">
+        Somos pioneros en ofrecer soluciones para los amantes de los videojuegos
+        en Cuba, con un amplio catálogo de títulos para PC y consolas, desde los
+        clásicos más recordados hasta los últimos estrenos.
       </p>
 
       <div className="catalogos-entrada">

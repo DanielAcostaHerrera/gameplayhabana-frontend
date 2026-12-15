@@ -20,6 +20,15 @@ export default function Header() {
           Gameplay Habana
         </NavLink>
 
+        <NavLink
+          to="/info-negocio"
+          className="btn-info-negocio"
+          aria-label="Información del negocio"
+          title="Información del negocio"
+        >
+          ❓
+        </NavLink>
+
         <button
           onClick={() => {
             if (auth.isLogged) auth.logout();

@@ -5,6 +5,7 @@ import CatalogoPS5 from "./pages/CatalogoPS5";
 import JuegoDetalles from "./pages/JuegoDetalles";
 import InsertarJuego from "./pages/InsertarJuego";
 import EditarJuego from "./pages/EditarJuego";
+import InfoNegocio from "./pages/InfoNegocio";
 import { AuthProvider } from "./AuthContext";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -32,6 +33,7 @@ function AppContent() {
               path="/ps5/:id/editar"
               element={<EditarJuego showToast={showToast} />}
             />
+            <Route path="/info-negocio" element={<InfoNegocio />} />
           </Routes>
         </main>
         <ToastContainer position="bottom-right" autoClose={3000} />
