@@ -1,51 +1,31 @@
 import gql from "graphql-tag";
 
-export const CREAR_ANUNCIO = gql`
-  mutation ($data: CrearAnuncioInput!) {
-    crearAnuncio(data: $data) {
-      Id
-      Fotos
-      Titulo
-      Precio
-      Moneda
-      Descripcion
-      Categoria
-      IdSubcategoria
-      Provincia
-      Municipio
-      NombreAnunciante
-      Celular
-      Fijo
-      FechaActualizacion
-      Disponible
+const JUEGO_FIELDS = `
+  Id
+  Nombre
+  AnnoAct
+  Portada
+  Sinopsis
+`;
+
+export const CREAR_JUEGO = gql`
+  mutation ($data: CrearPS5Input!) {
+    crearJuegoPS5(data: $data) {
+      ${JUEGO_FIELDS}
     }
   }
 `;
 
-export const ACTUALIZAR_ANUNCIO = gql`
-  mutation ($data: ActualizarAnuncioInput!) {
-    actualizarAnuncio(data: $data) {
-      Id
-      Fotos
-      Titulo
-      Precio
-      Moneda
-      Descripcion
-      Categoria
-      IdSubcategoria
-      Provincia
-      Municipio
-      NombreAnunciante
-      Celular
-      Fijo
-      FechaActualizacion
-      Disponible
+export const ACTUALIZAR_JUEGO = gql`
+  mutation ($data: ActualizarJuegoInput!) {
+    actualizarJuegoPS5(data: $data) {
+      ${JUEGO_FIELDS}
     }
   }
 `;
 
-export const ELIMINAR_ANUNCIO = gql`
+export const ELIMINAR_JUEGO = gql`
   mutation ($Id: Int!) {
-    eliminarAnuncio(Id: $Id)
+    eliminarJuegoPS5(Id: $Id)
   }
 `;

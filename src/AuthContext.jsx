@@ -1,41 +1,33 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-    const [isLogged, setIsLogged] = useState(false);
+  const [isLogged, setIsLogged] = useState(
+    () => sessionStorage.getItem("auth") === "1",
+  );
 
-    useEffect(() => {
-        const saved = sessionStorage.getItem("auth");
-        if (saved === "1") setIsLogged(true);
-    }, []);
-
-    function login(user, pass) {
-        if (user === "Roxana" && pass === "RoxBad2376$") {
-            setIsLogged(true);
-            sessionStorage.setItem("auth", "1");
-            return true;
-        }
-        else if (user === "DavidMR" && pass === "David8108") {
-            setIsLogged(true);
-            sessionStorage.setItem("auth", "1");
-            return true;
-        }
-        return false;
+  function login(user, pass) {
+    if (user === "gameplayhabana" && pass === "Kenny2018*") {
+      setIsLogged(true);
+      sessionStorage.setItem("auth", "1");
+      return true;
     }
+    return false;
+  }
 
-    function logout() {
-        setIsLogged(false);
-        sessionStorage.removeItem("auth");
-    }
+  function logout() {
+    setIsLogged(false);
+    sessionStorage.removeItem("auth");
+  }
 
-    return (
-        <AuthContext.Provider value={{ isLogged, login, logout }}>
-            {children}
-        </AuthContext.Provider>
-    );
+  return (
+    <AuthContext.Provider value={{ isLogged, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {
-    return useContext(AuthContext);
+  return useContext(AuthContext);
 }

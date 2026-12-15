@@ -1,14 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
-
-/* 🔹 ANUNCIOS */
-import AnuncioDetalles from "./pages/AnuncioDetalles";
-import EditarAnuncio from "./pages/EditarAnuncio";
-import InsertarAnuncio from "./pages/InsertarAnuncio";
-import CatalogoAnuncios from "./pages/CatalogoAnuncios";
+import Bienvenida from "./pages/Bienvenida";
+import CatalogoPS5 from "./pages/CatalogoPS5";
+import JuegoDetalles from "./pages/JuegoDetalles";
+import InsertarJuego from "./pages/InsertarJuego";
+import EditarJuego from "./pages/EditarJuego";
 import { AuthProvider } from "./AuthContext";
-
-/* 🔹 Toastify */
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -16,47 +13,27 @@ function AppContent() {
   const showToast = (msg) => toast(msg);
 
   return (
-    <div
-      style={{
-        backgroundColor: "var(--color-bg-alt)",   // ✔ mismo azul que CatalogoAnuncios
-        color: "var(--color-text)",               // ✔ texto azul oscuro
-        minHeight: "100vh",
-        width: "100%",
-        fontFamily: "Segoe UI, sans-serif",
-      }}
-    >
+    <div className="app-shell">
       <AuthProvider>
-        {/* 🔹 Header siempre visible */}
         <Header />
-
-        <main
-          style={{
-            width: "100%",
-            padding: "20px",
-            boxSizing: "border-box",
-          }}
-        >
+        <main className="app-main">
           <Routes>
-            {/* 🔹 ANUNCIOS */}
+            <Route path="/" element={<Bienvenida />} />
+            <Route path="/ps5" element={<CatalogoPS5 showToast={showToast} />} />
             <Route
-              path="/anuncio/:id"
-              element={<AnuncioDetalles showToast={showToast} />}
+              path="/ps5/nuevo"
+              element={<InsertarJuego showToast={showToast} />}
             />
             <Route
-              path="/editar-anuncio/:id"
-              element={<EditarAnuncio showToast={showToast} />}
+              path="/ps5/:id"
+              element={<JuegoDetalles showToast={showToast} />}
             />
             <Route
-              path="/insertar-anuncio"
-              element={<InsertarAnuncio showToast={showToast} />}
+              path="/ps5/:id/editar"
+              element={<EditarJuego showToast={showToast} />}
             />
-
-            {/* 🔹 OTROS */}
-            <Route path="/" element={<CatalogoAnuncios showToast={showToast} />} />
           </Routes>
         </main>
-
-        {/* 🔹 Contenedor de Toasts */}
         <ToastContainer position="bottom-right" autoClose={3000} />
       </AuthProvider>
     </div>
@@ -70,5 +47,3 @@ export default function App() {
     </BrowserRouter>
   );
 }
-
-

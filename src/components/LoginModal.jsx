@@ -9,10 +9,31 @@ export default function LoginModal({ onClose }) {
     const [showPass, setShowPass] = useState(false);
 
     const userRef = useRef();
+    const modalRef = useRef();
 
     useEffect(() => {
         userRef.current?.focus();
     }, []);
+
+    // Cerrar al hacer clic fuera del modal
+    useEffect(() => {
+        function handleClickOutside(e) {
+            if (modalRef.current && !modalRef.current.contains(e.target)) {
+                onClose();
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, [onClose]);
+
+    // Cerrar con Escape
+    useEffect(() => {
+        function handleKeyDown(e) {
+            if (e.key === "Escape") onClose();
+        }
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [onClose]);
 
     function handleLogin() {
         if (auth.login(user, pass)) onClose();
@@ -21,7 +42,7 @@ export default function LoginModal({ onClose }) {
 
     return (
         <div className="auth-overlay">
-            <div className="auth-modal">
+            <div className="auth-modal" ref={modalRef}>
                 <h2 className="auth-title">Acceso Administrativo</h2>
 
                 <input
