@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from "react";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../AuthContext";
@@ -102,7 +103,12 @@ export default function Header() {
 
   const navigate = useNavigate();
   const location = useLocation();
+
   const menuRef = useRef(null);
+
+  // Referencias para cerrar Servicios al hacer clic fuera
+  const serviciosRef = useRef(null);
+  const menuServiciosRef = useRef(null);
 
   const cantidadCarrito = cartItems.length;
 
@@ -146,6 +152,48 @@ export default function Header() {
   }, [menuAbierto]);
 
   // ==========================================
+  // CERRAR SERVICIOS AL HACER CLIC FUERA
+  // ==========================================
+
+  useEffect(() => {
+    if (!serviciosAbierto) return undefined;
+
+    const cerrarAlHacerClicFuera = (e) => {
+      const dentroDesktop =
+        serviciosRef.current?.contains(e.target);
+
+      const dentroMovil =
+        menuServiciosRef.current?.contains(e.target);
+
+      if (!dentroDesktop && !dentroMovil) {
+        setServiciosAbierto(false);
+      }
+    };
+
+    document.addEventListener(
+      "mousedown",
+      cerrarAlHacerClicFuera
+    );
+
+    document.addEventListener(
+      "touchstart",
+      cerrarAlHacerClicFuera
+    );
+
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        cerrarAlHacerClicFuera
+      );
+
+      document.removeEventListener(
+        "touchstart",
+        cerrarAlHacerClicFuera
+      );
+    };
+  }, [serviciosAbierto]);
+
+  // ==========================================
   // RENDERIZADO
   // ==========================================
 
@@ -154,9 +202,7 @@ export default function Header() {
 
       <div className="header-container header-bar">
 
-        {/* ======================================
-            LOGO
-        ====================================== */}
+        {/* LOGO */}
 
         <NavLink
           to="/"
@@ -168,7 +214,6 @@ export default function Header() {
           />
 
           <span className="header-logo-textos">
-
             <span className="header-logo-marca">
               Gameplay <span>Habana</span>
             </span>
@@ -176,13 +221,10 @@ export default function Header() {
             <span className="header-logo-tagline">
               LA TENDENCIA EN CUBA
             </span>
-
           </span>
         </NavLink>
 
-        {/* ======================================
-            NAVEGACIÓN SUPERIOR
-        ====================================== */}
+        {/* NAVEGACIÓN SUPERIOR */}
 
         <nav className="header-nav">
 
@@ -201,7 +243,10 @@ export default function Header() {
 
           {/* SERVICIOS */}
 
-          <div className="header-servicios">
+          <div
+            className="header-servicios"
+            ref={serviciosRef}
+          >
 
             <button
               type="button"
@@ -248,9 +293,7 @@ export default function Header() {
 
           </div>
 
-          {/* ======================================
-              CARRITO SUPERIOR
-          ====================================== */}
+          {/* CARRITO SUPERIOR */}
 
           <button
             type="button"
@@ -265,9 +308,7 @@ export default function Header() {
             </span>
           </button>
 
-          {/* ======================================
-              AUTENTICACIÓN
-          ====================================== */}
+          {/* AUTENTICACIÓN */}
 
           <button
             type="button"
@@ -295,9 +336,7 @@ export default function Header() {
 
         </nav>
 
-        {/* ======================================
-            BOTÓN MENÚ MÓVIL
-        ====================================== */}
+        {/* BOTÓN MENÚ MÓVIL */}
 
         <button
           type="button"
@@ -312,9 +351,7 @@ export default function Header() {
 
       </div>
 
-      {/* ======================================
-          MENÚ LATERAL
-      ====================================== */}
+      {/* MENÚ LATERAL */}
 
       {menuAbierto && (
         <div
@@ -354,19 +391,14 @@ export default function Header() {
               </span>
             </div>
 
-            {/* ======================================
-                INICIO
-            ====================================== */}
+            {/* INICIO */}
 
             <button
               type="button"
               className="menu-btn menu-btn-verde"
               onClick={() => go("/")}
             >
-              <span
-                className="menu-btn-icono"
-                aria-hidden="true"
-              >
+              <span className="menu-btn-icono" aria-hidden="true">
                 <FaHome />
               </span>
 
@@ -375,11 +407,12 @@ export default function Header() {
               </span>
             </button>
 
-            {/* ======================================
-                SERVICIOS
-            ====================================== */}
+            {/* SERVICIOS */}
 
-            <div className="menu-servicios">
+            <div
+              className="menu-servicios"
+              ref={menuServiciosRef}
+            >
 
               <button
                 type="button"
@@ -389,10 +422,7 @@ export default function Header() {
                 }
                 aria-expanded={serviciosAbierto}
               >
-                <span
-                  className="menu-btn-icono"
-                  aria-hidden="true"
-                >
+                <span className="menu-btn-icono" aria-hidden="true">
                   <FaCog />
                 </span>
 
@@ -431,9 +461,7 @@ export default function Header() {
                           {consola.nombre}
                         </span>
 
-                        <FaChevronRight
-                          className="menu-consola-flecha"
-                        />
+                        <FaChevronRight className="menu-consola-flecha" />
                       </button>
                     );
                   })}
@@ -443,9 +471,7 @@ export default function Header() {
 
             </div>
 
-            {/* ======================================
-                CARRITO LATERAL
-            ====================================== */}
+            {/* CARRITO LATERAL */}
 
             <button
               type="button"
@@ -453,10 +479,7 @@ export default function Header() {
               onClick={() => go("/carrito")}
               aria-label={`Mi Carrito, ${cantidadCarrito} productos`}
             >
-              <span
-                className="menu-btn-icono"
-                aria-hidden="true"
-              >
+              <span className="menu-btn-icono" aria-hidden="true">
                 <IconoCarrito />
               </span>
 
@@ -465,9 +488,7 @@ export default function Header() {
               </span>
             </button>
 
-            {/* ======================================
-                AUTENTICACIÓN
-            ====================================== */}
+            {/* AUTENTICACIÓN */}
 
             <button
               type="button"
@@ -482,10 +503,7 @@ export default function Header() {
                 }
               }}
             >
-              <span
-                className="menu-btn-icono"
-                aria-hidden="true"
-              >
+              <span className="menu-btn-icono" aria-hidden="true">
                 {auth.isLogged ? (
                   <FaLock />
                 ) : (
@@ -504,9 +522,7 @@ export default function Header() {
         </div>
       )}
 
-      {/* ======================================
-          MODAL LOGIN
-      ====================================== */}
+      {/* MODAL LOGIN */}
 
       {showLogin && (
         <LoginModal

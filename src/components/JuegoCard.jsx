@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 
 export default function JuegoCard({ juego, from }) {
@@ -15,8 +16,15 @@ export default function JuegoCard({ juego, from }) {
             <div className="juego-sin-portada">Sin portada</div>
           )}
         </div>
-        <h3>{juego.Nombre}</h3>
+
+        <div className="juego-card-titulo">
+          <h3>{juego.Nombre}</h3>
+          <span className="juego-card-flechas" aria-hidden="true">
+            ❯❯
+          </span>
+        </div>
       </Link>
     </article>
   );
 }
+

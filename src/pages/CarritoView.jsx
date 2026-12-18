@@ -348,15 +348,6 @@ export default function CarritoView({ showToast }) {
             <p>
               Todavía no has añadido ningún producto.
             </p>
-
-            <Link
-              to="/ps5"
-              className="detalle-neon-btn detalle-neon-btn-verde"
-            >
-              <FaGamepad />
-              Explorar catálogo
-            </Link>
-
           </div>
 
         ) : (
@@ -530,23 +521,6 @@ export default function CarritoView({ showToast }) {
           </>
 
         )}
-
-        {/* ======================================
-            VOLVER AL CATÁLOGO
-        ====================================== */}
-
-        <div className="detalle-neon-volver carrito-neon-volver">
-
-          <Link
-            to="/ps5"
-            className="detalle-neon-btn-volver"
-          >
-            <FaArrowLeft />
-            Volver al catálogo
-          </Link>
-
-        </div>
-
       </div>
 
     </div>
