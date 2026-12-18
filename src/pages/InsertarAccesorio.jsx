@@ -112,7 +112,7 @@ export default function InsertarAccesorio({ showToast }) {
         aria-hidden="true"
       >
         <img
-          src="/tienda-fondo.png"
+          src="/accesorios-fondo.png"
           alt=""
         />
       </div>

@@ -369,7 +369,7 @@ export default function EditarAccesorio({ showToast }) {
         className="detalle-neon-fondo"
         aria-hidden="true"
       >
-        <img src="/tienda-fondo.png" alt="" />
+        <img src="/accesorios-fondo.png" alt="" />
       </div>
 
       {/* CONSULTA DEL ACCESORIO */}

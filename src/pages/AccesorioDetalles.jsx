@@ -99,7 +99,7 @@ export default function AccesorioDetalles({ showToast }) {
         aria-hidden="true"
       >
         <img
-          src="/tienda-fondo.png"
+          src="/accesorios-fondo.png"
           alt=""
         />
       </div>
