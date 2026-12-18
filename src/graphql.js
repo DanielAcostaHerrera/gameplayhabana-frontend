@@ -30,6 +30,73 @@ export const GET_JUEGOS = gql`
 `;
 
 // ==========================================
+// JUEGOS PC
+// ==========================================
+
+export const GET_JUEGO_PC = gql`
+  query ($id: Int!) {
+    juegoPC(id: $id) {
+      Id
+      Nombre
+      AnnoAct
+      Portada
+      Requisitos
+      Sinopsis
+      Tamano
+      TamanoFormateado
+    }
+  }
+`;
+
+export const GET_JUEGOS_PC = gql`
+  query ($page: Int!, $limit: Int!, $nombre: String) {
+    catalogoFiltradoPC(page: $page, limit: $limit, nombre: $nombre) {
+      juegos {
+        Id
+        Nombre
+        Portada
+        AnnoAct
+        Tamano
+        TamanoFormateado
+      }
+      total
+    }
+  }
+`;
+
+export const GET_CATALOGO_PC = gql`
+  query ($page: Int!, $limit: Int!) {
+    catalogoPC(page: $page, limit: $limit) {
+      juegos {
+        Id
+        Nombre
+        Portada
+        AnnoAct
+        Tamano
+        TamanoFormateado
+      }
+      total
+    }
+  }
+`;
+
+export const GET_ULTIMOS_ESTRENOS_PC = gql`
+  query ($limit: Int!) {
+    ultimosEstrenosPC(limit: $limit) {
+      juegos {
+        Id
+        Nombre
+        Portada
+        AnnoAct
+        Tamano
+        TamanoFormateado
+      }
+      total
+    }
+  }
+`;
+
+// ==========================================
 // ACCESORIOS
 // ==========================================
 

@@ -6,12 +6,11 @@ import { useCart } from "../context/CartContext";
 import {
   FaShoppingCart,
   FaTrash,
-  FaArrowLeft,
   FaFileDownload,
   FaWhatsapp,
-  FaGamepad,
   FaCheckCircle,
   FaPlaystation,
+  FaDesktop,
   FaShoppingBag,
   FaChevronLeft,
   FaChevronRight,
@@ -31,6 +30,12 @@ const CATEGORIAS = {
     ruta: "/ps5",
   },
 
+  pc: {
+    nombre: "Juegos de PC",
+    icono: FaDesktop,
+    ruta: "/pc",
+  },
+
   accesorio: {
     nombre: "Accesorios",
     icono: FaShoppingBag,
@@ -43,32 +48,18 @@ const CATEGORIAS = {
 // ==========================================
 
 export default function CarritoView({ showToast }) {
-  const {
-    cartItems,
-    removeFromCart,
-    clearCart,
-  } = useCart();
+  const { cartItems, removeFromCart, clearCart } = useCart();
 
   const [page, setPage] = useState(1);
-
-  // ==========================================
-  // DATOS DEL CARRITO
-  // ==========================================
 
   const cartCount = cartItems.length;
   const cartVacio = cartCount === 0;
 
-  const totalPages = Math.ceil(
-    cartCount / ITEMS_POR_PAGINA
-  );
+  const totalPages = Math.ceil(cartCount / ITEMS_POR_PAGINA);
 
-  const paginaActual = Math.max(
-    1,
-    Math.min(page, totalPages || 1)
-  );
+  const paginaActual = Math.max(1, Math.min(page, totalPages || 1));
 
-  const startIndex =
-    (paginaActual - 1) * ITEMS_POR_PAGINA;
+  const startIndex = (paginaActual - 1) * ITEMS_POR_PAGINA;
 
   const itemsPagina = cartItems.slice(
     startIndex,
@@ -81,6 +72,7 @@ export default function CarritoView({ showToast }) {
 
   const grupos = {
     ps5: [],
+    pc: [],
     accesorio: [],
   };
 
@@ -102,9 +94,7 @@ export default function CarritoView({ showToast }) {
     contenido += "==============================\n\n";
 
     Object.entries(CATEGORIAS).forEach(([tipo, categoria]) => {
-      const productos = cartItems.filter(
-        (item) => item.tipo === tipo
-      );
+      const productos = cartItems.filter((item) => item.tipo === tipo);
 
       if (productos.length === 0) return;
 
@@ -144,9 +134,7 @@ export default function CarritoView({ showToast }) {
     enlace.download = "pedido-gameplay-habana.txt";
 
     document.body.appendChild(enlace);
-
     enlace.click();
-
     enlace.remove();
 
     setTimeout(() => {
@@ -166,18 +154,12 @@ export default function CarritoView({ showToast }) {
     const contenido = generarContenido();
 
     const mensaje =
-      "Hola, quisiera realizar el siguiente pedido:\n\n" +
-      contenido;
+      "Hola, quisiera realizar el siguiente pedido:\n\n" + contenido;
 
     const url =
-      `https://wa.me/${WHATSAPP}?text=` +
-      encodeURIComponent(mensaje);
+      `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(mensaje);
 
-    window.open(
-      url,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   // ==========================================
@@ -186,7 +168,6 @@ export default function CarritoView({ showToast }) {
 
   const eliminarItem = (producto) => {
     removeFromCart(producto.id, producto.tipo);
-
     showToast?.("Producto eliminado del carrito");
   };
 
@@ -214,15 +195,11 @@ export default function CarritoView({ showToast }) {
   // ==========================================
 
   const paginaAnterior = () => {
-    setPage(
-      Math.max(1, paginaActual - 1)
-    );
+    setPage(Math.max(1, paginaActual - 1));
   };
 
   const paginaSiguiente = () => {
-    setPage(
-      Math.min(totalPages, paginaActual + 1)
-    );
+    setPage(Math.min(totalPages, paginaActual + 1));
   };
 
   // ==========================================
@@ -231,27 +208,12 @@ export default function CarritoView({ showToast }) {
 
   return (
     <div className="detalle-neon-page carrito-neon-page">
-
-      {/* FONDO NEÓN */}
-
-      <div
-        className="detalle-neon-fondo"
-        aria-hidden="true"
-      >
-        <img
-          src="/tienda-fondo.png"
-          alt=""
-        />
+      <div className="detalle-neon-fondo" aria-hidden="true">
+        <img src="/tienda-fondo.png" alt="" />
       </div>
 
       <div className="carrito-neon-container">
-
-        {/* ======================================
-            ENCABEZADO
-        ====================================== */}
-
         <div className="carrito-neon-header">
-
           <div className="detalle-neon-plataforma">
             <FaShoppingBag />
             <span>GAMEPLAY HABANA</span>
@@ -263,42 +225,26 @@ export default function CarritoView({ showToast }) {
           </h1>
 
           <p className="carrito-neon-subtitulo">
-            Revisa los productos seleccionados antes
-            de enviar tu pedido.
+            Revisa los productos seleccionados antes de enviar tu pedido.
           </p>
-
         </div>
 
-        {/* ======================================
-            RESUMEN
-        ====================================== */}
-
         <div className="carrito-neon-resumen">
-
           <div className="carrito-neon-resumen-info">
-
             <span className="carrito-neon-resumen-label">
               Productos seleccionados
             </span>
-
             <strong className="carrito-neon-resumen-numero">
               {cartCount}
             </strong>
-
           </div>
 
           <div className="carrito-neon-resumen-icono">
             <FaShoppingCart />
           </div>
-
         </div>
 
-        {/* ======================================
-            BOTONES PRINCIPALES
-        ====================================== */}
-
         <div className="carrito-neon-acciones">
-
           <button
             type="button"
             className="detalle-neon-btn detalle-neon-btn-verde"
@@ -328,38 +274,17 @@ export default function CarritoView({ showToast }) {
             <FaTrash />
             Vaciar carrito
           </button>
-
         </div>
 
-        {/* ======================================
-            CARRITO VACÍO
-        ====================================== */}
-
         {cartVacio ? (
-
           <div className="carrito-neon-vacio">
-
-            <FaShoppingCart
-              className="carrito-neon-vacio-icono"
-            />
-
+            <FaShoppingCart className="carrito-neon-vacio-icono" />
             <h2>Tu carrito está vacío</h2>
-
-            <p>
-              Todavía no has añadido ningún producto.
-            </p>
+            <p>Todavía no has añadido ningún producto.</p>
           </div>
-
         ) : (
-
           <>
-
-            {/* ======================================
-                CATEGORÍAS
-            ====================================== */}
-
             {Object.entries(CATEGORIAS).map(([tipo, categoria]) => {
-
               const productos = grupos[tipo];
 
               if (productos.length === 0) return null;
@@ -372,51 +297,28 @@ export default function CarritoView({ showToast }) {
                   className="carrito-neon-seccion"
                   style={{ marginBottom: "25px" }}
                 >
-
-                  {/* CABECERA DE CATEGORÍA */}
-
                   <div className="carrito-neon-seccion-header">
-
                     <h2>
                       <Icono />
                       {categoria.nombre}
                     </h2>
 
                     <span className="carrito-neon-contador">
-                      {
-                        cartItems.filter(
-                          (item) => item.tipo === tipo
-                        ).length
-                      }{" "}
+                      {cartItems.filter((item) => item.tipo === tipo).length}{" "}
                       productos
                     </span>
-
                   </div>
 
-                  {/* ==================================
-                      LISTADO DE PRODUCTOS
-                  ================================== */}
-
                   <div className="carrito-neon-lista">
-
                     {productos.map((producto) => {
-
-                      const ruta =
-                        `${categoria.ruta}/${producto.id}`;
+                      const ruta = `${categoria.ruta}/${producto.id}`;
 
                       return (
                         <div
                           key={`${tipo}-${producto.id}`}
                           className="carrito-neon-item"
                         >
-
-                          {/* FOTO */}
-
-                          <Link
-                            to={ruta}
-                            className="carrito-neon-portada"
-                          >
-
+                          <Link to={ruta} className="carrito-neon-portada">
                             {producto.portada ? (
                               <img
                                 src={producto.portada}
@@ -428,13 +330,9 @@ export default function CarritoView({ showToast }) {
                                 <Icono />
                               </div>
                             )}
-
                           </Link>
 
-                          {/* INFORMACIÓN */}
-
                           <div className="carrito-neon-item-info">
-
                             <Link
                               to={ruta}
                               className="carrito-neon-item-nombre"
@@ -447,22 +345,18 @@ export default function CarritoView({ showToast }) {
                               {categoria.nombre}
                             </div>
 
-                            {/* AÑO SOLO PARA PS5 */}
-
-                            {tipo === "ps5" && producto.anno && (
-                              <span className="carrito-neon-item-anno">
-                                Lanzamiento: {producto.anno}
-                              </span>
-                            )}
+                            {(tipo === "ps5" || tipo === "pc") &&
+                              producto.anno && (
+                                <span className="carrito-neon-item-anno">
+                                  Lanzamiento: {producto.anno}
+                                </span>
+                              )}
 
                             <span className="carrito-neon-item-estado">
                               <FaCheckCircle />
                               Añadido al pedido
                             </span>
-
                           </div>
-
-                          {/* ELIMINAR */}
 
                           <button
                             type="button"
@@ -473,25 +367,16 @@ export default function CarritoView({ showToast }) {
                           >
                             <FaTrash />
                           </button>
-
                         </div>
                       );
                     })}
-
                   </div>
-
                 </div>
               );
             })}
 
-            {/* ======================================
-                PAGINACIÓN
-            ====================================== */}
-
             {totalPages > 1 && (
-
               <div className="carrito-neon-paginacion">
-
                 <button
                   type="button"
                   disabled={paginaActual === 1}
@@ -513,16 +398,11 @@ export default function CarritoView({ showToast }) {
                   Siguiente
                   <FaChevronRight />
                 </button>
-
               </div>
-
             )}
-
           </>
-
         )}
       </div>
-
     </div>
   );
 }

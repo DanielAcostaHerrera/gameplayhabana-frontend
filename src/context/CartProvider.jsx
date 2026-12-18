@@ -4,19 +4,27 @@ import { CartContext } from "./CartContext";
 const STORAGE_KEY = "gameplay_habana_carrito";
 
 function normalizeItem(item) {
-  const tipo = item.tipo === "accesorio" ? "accesorio" : "ps5";
+  let tipo = "ps5";
+
+  if (item.tipo === "accesorio") {
+    tipo = "accesorio";
+  } else if (item.tipo === "pc") {
+    tipo = "pc";
+  }
 
   return {
     id: item.Id ?? item.id,
     tipo,
     nombre: item.Titulo ?? item.Nombre ?? item.nombre ?? "Sin nombre",
     portada: item.Foto ?? item.Portada ?? item.portada ?? "",
-    precio: tipo === "accesorio"
-      ? String(item.Precio ?? item.precio ?? "")
-      : "",
-    anno: tipo === "ps5"
-      ? (item.AnnoAct ?? item.anno ?? null)
-      : null,
+    precio:
+      tipo === "accesorio"
+        ? String(item.Precio ?? item.precio ?? "")
+        : "",
+    anno:
+      tipo === "ps5" || tipo === "pc"
+        ? (item.AnnoAct ?? item.anno ?? null)
+        : null,
   };
 }
 

@@ -54,7 +54,7 @@ const CONSOLAS = [
     id: "pc",
     nombre: "PC",
     icono: FaDesktop,
-    ruta: "/catalogo-juegos?consola=pc",
+    ruta: "/pc",
   },
   {
     id: "accesorios",

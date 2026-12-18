@@ -6,7 +6,7 @@ const CONSOLAS = [
   { id: "ps5", nombre: "PlayStation 5", icono: "🎮", ruta: "/ps5" },
   { id: "ps4", nombre: "PlayStation 4", icono: "🎮", ruta: "/catalogo-juegos?consola=ps4" },
   { id: "switch", nombre: "Nintendo Switch", icono: "🎮", ruta: "/catalogo-juegos?consola=switch" },
-  { id: "pc", nombre: "PC", icono: "💻", ruta: "/catalogo-juegos?consola=pc" },
+  { id: "pc", nombre: "PC", icono: "💻", ruta: "/pc" },
   { id: "accesorios", nombre: "Accesorios", icono: "🛍️", ruta: "/accesorios" },
 ];
 

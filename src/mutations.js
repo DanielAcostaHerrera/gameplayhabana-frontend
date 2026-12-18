@@ -35,6 +35,43 @@ export const ELIMINAR_JUEGO = gql`
 `;
 
 // ==========================================
+// JUEGOS PC
+// ==========================================
+
+const JUEGO_PC_FIELDS = `
+  Id
+  Nombre
+  AnnoAct
+  Portada
+  Requisitos
+  Sinopsis
+  Tamano
+  TamanoFormateado
+`;
+
+export const CREAR_JUEGO_PC = gql`
+  mutation ($data: CrearPCInput!) {
+    crearJuegoPC(data: $data) {
+      ${JUEGO_PC_FIELDS}
+    }
+  }
+`;
+
+export const ACTUALIZAR_JUEGO_PC = gql`
+  mutation ($data: ActualizarPCInput!) {
+    actualizarJuegoPC(data: $data) {
+      ${JUEGO_PC_FIELDS}
+    }
+  }
+`;
+
+export const ELIMINAR_JUEGO_PC = gql`
+  mutation ($id: Int!) {
+    eliminarJuegoPC(id: $id)
+  }
+`;
+
+// ==========================================
 // ACCESORIOS
 // ==========================================
 
