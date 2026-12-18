@@ -57,7 +57,7 @@ body {
 .bienvenida-hero-fondo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   object-position: center;
   display: block;
   filter: brightness(0.55) saturate(1.1);
@@ -979,7 +979,7 @@ body {
 .catalogo-neon-fondo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   object-position: center;
   display: block;
   filter: brightness(0.45) saturate(1.15);
@@ -1250,7 +1250,7 @@ body {
 .juego-portada img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   display: block;
   transition: transform 0.3s ease;
 }
@@ -1921,7 +1921,7 @@ body {
 .detalle-neon-fondo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   object-position: center;
   display: block;
   filter: brightness(0.45) saturate(1.15);
@@ -2003,7 +2003,7 @@ body {
 .detalle-neon-portada img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
   display: block;
 }
 
@@ -2727,7 +2727,7 @@ body {
   width: 100%;
   height: 100%;
 
-  object-fit: cover;
+  object-fit: fill;
 }
 
 .carrito-neon-sin-portada {
