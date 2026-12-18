@@ -45,6 +45,25 @@ export default function InsertarJuegoPC({ showToast }) {
     setPreview("");
   }, [file]);
 
+  // ==========================================
+  // PARSEAR TAMAÑO (STRING -> MB)
+  // ==========================================
+
+  const parseTamano = (valor) => {
+    const match = valor
+      .trim()
+      .match(/^(\d+(?:[.,]\d+)?)\s*(MB|Mb|mb|GB|Gb|gb)?$/);
+
+    if (!match) return null;
+
+    const num = Number(match[1].replace(",", "."));
+    const unit = match[2]?.toLowerCase();
+
+    if (!unit || unit === "mb") return num;
+    if (unit === "gb") return num * 1024;
+    return null;
+  };
+
   const construirPayload = (portada) => {
     if (!Nombre.trim()) {
       alert("El nombre es obligatorio");
@@ -56,12 +75,31 @@ export default function InsertarJuegoPC({ showToast }) {
       return null;
     }
 
+    let tamanoMB = null;
+
+    if (Tamano.trim().toLowerCase() === "variable") {
+      if (!Nombre.includes("[online]")) {
+        alert("Solo se puede declarar tamaño variable en juegos online");
+        return null;
+      }
+      tamanoMB = 0; // o null, según cómo lo guarde el backend para "Variable"
+    } else if (Tamano.trim() !== "") {
+      const parseado = parseTamano(Tamano);
+      if (parseado === null) {
+        alert(
+          "El tamaño debe ser un valor válido (ej: 500, 500 Mb, 2 Gb, Variable)"
+        );
+        return null;
+      }
+      tamanoMB = parseado;
+    }
+
     return {
       Nombre: Nombre.trim(),
       AnnoAct: AnnoAct.trim() ? Number(AnnoAct) : null,
       Sinopsis: normalizarTexto(Sinopsis).trim() || null,
       Requisitos: normalizarTexto(Requisitos).trim() || null,
-      Tamano: Tamano.trim() ? Number(Tamano) : null,
+      Tamano: tamanoMB,
       Portada: portada || null,
     };
   };
@@ -145,14 +183,14 @@ export default function InsertarJuegoPC({ showToast }) {
 
               <div className="editar-neon-campo">
                 <label className="editar-neon-label">
-                  <FaHdd /> Tamaño (MB)
+                  <FaHdd /> Tamaño
                 </label>
                 <input
-                  type="number"
+                  type="text"
                   className="editar-neon-input"
                   value={Tamano}
                   onChange={(e) => setTamano(e.target.value)}
-                  placeholder="Ejemplo: 122.81"
+                  placeholder="Ejemplo: 122.81 Mb o 1.5 Gb"
                   disabled={guardando}
                 />
               </div>

@@ -16,36 +16,11 @@ import {
 } from "react-icons/fa";
 
 // ==========================================
-// NORMALIZAR TEXTO Y REQUISITOS
+// NORMALIZAR TEXTO
 // ==========================================
 
 const normalizarTexto = (txt) =>
   txt ? txt.replace(/\\n/g, "\n") : "";
-
-const procesarRequisitos = (txt) => {
-  if (!txt) return "";
-
-  const lineas = normalizarTexto(txt).split(/\r?\n/);
-  const resultado = [];
-
-  lineas.forEach((linea) => {
-    const l = linea.trim();
-
-    if (/^recomendado/i.test(l)) {
-      if (
-        resultado.length > 0 &&
-        resultado[resultado.length - 1] !== ""
-      ) {
-        resultado.push("");
-      }
-      resultado.push(l);
-    } else if (l !== "") {
-      resultado.push(l);
-    }
-  });
-
-  return resultado.join("\n");
-};
 
 function FormularioEditarJuegoPC({ juego, showToast }) {
   const navigate = useNavigate();
@@ -59,11 +34,15 @@ function FormularioEditarJuegoPC({ juego, showToast }) {
     normalizarTexto(juego.Sinopsis || "")
   );
   const [Requisitos, setRequisitos] = useState(
-    procesarRequisitos(juego.Requisitos || "")
+    normalizarTexto(juego.Requisitos || "")
   );
+
+  // 👇 Tamaño con formato igual que en detalles
   const [Tamano, setTamano] = useState(
-    juego.Tamano ? String(juego.Tamano) : ""
+    juego.TamanoFormateado ||
+      (juego.Tamano ? `${juego.Tamano} MB` : "")
   );
+
   const [portadaActual] = useState(juego.Portada || "");
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState(juego.Portada || "");
@@ -78,6 +57,25 @@ function FormularioEditarJuegoPC({ juego, showToast }) {
     setPreview(portadaActual || "");
   }, [file, portadaActual]);
 
+  // ==========================================
+  // PARSEAR TAMAÑO (STRING -> MB)
+  // ==========================================
+
+  const parseTamano = (valor) => {
+    const match = valor
+      .trim()
+      .match(/^(\d+(?:[.,]\d+)?)\s*(MB|Mb|mb|GB|Gb|gb)?$/);
+
+    if (!match) return null;
+
+    const num = Number(match[1].replace(",", "."));
+    const unit = match[2]?.toLowerCase();
+
+    if (!unit || unit === "mb") return num;
+    if (unit === "gb") return num * 1024;
+    return null;
+  };
+
   const construirPayload = (portada) => {
     if (!Nombre.trim()) {
       alert("El nombre es obligatorio");
@@ -89,13 +87,32 @@ function FormularioEditarJuegoPC({ juego, showToast }) {
       return null;
     }
 
+    let tamanoMB = juego.Tamano ?? null;
+
+    if (Tamano.trim().toLowerCase() === "variable") {
+      if (!Nombre.includes("[online]")) {
+        alert("Solo se puede declarar tamaño variable en juegos online");
+        return null;
+      }
+      // Se mantiene el tamaño actual
+    } else {
+      const parseado = parseTamano(Tamano);
+      if (parseado === null) {
+        alert(
+          "El tamaño debe ser un valor válido (ej: 500, 500 Mb, 2 Gb, Variable)"
+        );
+        return null;
+      }
+      tamanoMB = parseado;
+    }
+
     return {
       Id: Number(juego.Id),
       Nombre: Nombre.trim(),
       AnnoAct: AnnoAct.trim() ? Number(AnnoAct) : null,
       Sinopsis: normalizarTexto(Sinopsis).trim(),
       Requisitos: normalizarTexto(Requisitos).trim(),
-      Tamano: Tamano.trim() ? Number(Tamano) : null,
+      Tamano: tamanoMB,
       Portada: portada || "",
     };
   };
@@ -172,10 +189,10 @@ function FormularioEditarJuegoPC({ juego, showToast }) {
 
             <div className="editar-neon-campo">
               <label className="editar-neon-label">
-                <FaHdd /> Tamaño (MB)
+                <FaHdd /> Tamaño
               </label>
               <input
-                type="number"
+                type="text"
                 className="editar-neon-input"
                 value={Tamano}
                 onChange={(e) => setTamano(e.target.value)}
@@ -267,10 +284,7 @@ function FormularioEditarJuegoPC({ juego, showToast }) {
           </div>
 
           <div className="detalle-neon-volver">
-            <Link
-              to={`/pc/${juego.Id}`}
-              className="detalle-neon-btn-volver"
-            >
+            <Link to={`/pc/${juego.Id}`} className="detalle-neon-btn-volver">
               <FaArrowLeft /> Cancelar y volver
             </Link>
           </div>
