@@ -12,12 +12,35 @@ import {
   FaGamepad,
   FaCheckCircle,
   FaPlaystation,
+  FaShoppingBag,
   FaChevronLeft,
   FaChevronRight,
 } from "react-icons/fa";
 
+// ==========================================
+// CONFIGURACIÓN
+// ==========================================
+
 const WHATSAPP = "5353158417";
 const ITEMS_POR_PAGINA = 20;
+
+const CATEGORIAS = {
+  ps5: {
+    nombre: "Juegos de PlayStation 5",
+    icono: FaPlaystation,
+    ruta: "/ps5",
+  },
+
+  accesorio: {
+    nombre: "Accesorios",
+    icono: FaShoppingBag,
+    ruta: "/accesorios",
+  },
+};
+
+// ==========================================
+// COMPONENTE PRINCIPAL
+// ==========================================
 
 export default function CarritoView({ showToast }) {
   const {
@@ -39,9 +62,6 @@ export default function CarritoView({ showToast }) {
     cartCount / ITEMS_POR_PAGINA
   );
 
-  // La página siempre se mantiene dentro
-  // de los límites válidos sin usar useEffect.
-
   const paginaActual = Math.max(
     1,
     Math.min(page, totalPages || 1)
@@ -56,6 +76,21 @@ export default function CarritoView({ showToast }) {
   );
 
   // ==========================================
+  // AGRUPAR PRODUCTOS POR CATEGORÍA
+  // ==========================================
+
+  const grupos = {
+    ps5: [],
+    accesorio: [],
+  };
+
+  itemsPagina.forEach((item) => {
+    if (grupos[item.tipo]) {
+      grupos[item.tipo].push(item);
+    }
+  });
+
+  // ==========================================
   // GENERAR CONTENIDO DEL PEDIDO
   // ==========================================
 
@@ -63,17 +98,27 @@ export default function CarritoView({ showToast }) {
     let contenido = "";
 
     contenido += "GAMEPLAY HABANA\n";
-    contenido += "PEDIDO DE JUEGOS\n";
+    contenido += "PEDIDO DE PRODUCTOS\n";
     contenido += "==============================\n\n";
 
-    contenido += "PLAYSTATION 5\n\n";
+    Object.entries(CATEGORIAS).forEach(([tipo, categoria]) => {
+      const productos = cartItems.filter(
+        (item) => item.tipo === tipo
+      );
 
-    cartItems.forEach((juego, index) => {
-      contenido += `${index + 1}. ${juego.nombre}\n`;
+      if (productos.length === 0) return;
+
+      contenido += `${categoria.nombre.toUpperCase()}\n\n`;
+
+      productos.forEach((producto, index) => {
+        contenido += `${index + 1}. ${producto.nombre}\n`;
+      });
+
+      contenido += "\n";
     });
 
-    contenido += "\n==============================\n";
-    contenido += `Total de juegos: ${cartItems.length}\n`;
+    contenido += "==============================\n";
+    contenido += `Total de productos: ${cartCount}\n`;
 
     return contenido;
   };
@@ -112,7 +157,7 @@ export default function CarritoView({ showToast }) {
   };
 
   // ==========================================
-  // ENVIAR POR WHATSAPP
+  // ENVIAR PEDIDO POR WHATSAPP
   // ==========================================
 
   const enviarWhatsApp = () => {
@@ -136,13 +181,13 @@ export default function CarritoView({ showToast }) {
   };
 
   // ==========================================
-  // ELIMINAR JUEGO
+  // ELIMINAR PRODUCTO
   // ==========================================
 
-  const eliminarItem = (juego) => {
-    removeFromCart(juego.id);
+  const eliminarItem = (producto) => {
+    removeFromCart(producto.id, producto.tipo);
 
-    showToast?.("Juego eliminado del carrito");
+    showToast?.("Producto eliminado del carrito");
   };
 
   // ==========================================
@@ -159,7 +204,6 @@ export default function CarritoView({ showToast }) {
     if (!confirmar) return;
 
     clearCart();
-
     setPage(1);
 
     showToast?.("Carrito vaciado");
@@ -209,7 +253,7 @@ export default function CarritoView({ showToast }) {
         <div className="carrito-neon-header">
 
           <div className="detalle-neon-plataforma">
-            <FaPlaystation />
+            <FaShoppingBag />
             <span>GAMEPLAY HABANA</span>
           </div>
 
@@ -219,7 +263,7 @@ export default function CarritoView({ showToast }) {
           </h1>
 
           <p className="carrito-neon-subtitulo">
-            Revisa los juegos seleccionados antes
+            Revisa los productos seleccionados antes
             de enviar tu pedido.
           </p>
 
@@ -234,7 +278,7 @@ export default function CarritoView({ showToast }) {
           <div className="carrito-neon-resumen-info">
 
             <span className="carrito-neon-resumen-label">
-              Juegos seleccionados
+              Productos seleccionados
             </span>
 
             <strong className="carrito-neon-resumen-numero">
@@ -244,7 +288,7 @@ export default function CarritoView({ showToast }) {
           </div>
 
           <div className="carrito-neon-resumen-icono">
-            <FaGamepad />
+            <FaShoppingCart />
           </div>
 
         </div>
@@ -302,7 +346,7 @@ export default function CarritoView({ showToast }) {
             <h2>Tu carrito está vacío</h2>
 
             <p>
-              Todavía no has añadido ningún juego.
+              Todavía no has añadido ningún producto.
             </p>
 
             <Link
@@ -320,106 +364,134 @@ export default function CarritoView({ showToast }) {
           <>
 
             {/* ======================================
-                LISTADO DE JUEGOS
+                CATEGORÍAS
             ====================================== */}
 
-            <div className="carrito-neon-seccion">
+            {Object.entries(CATEGORIAS).map(([tipo, categoria]) => {
 
-              <div className="carrito-neon-seccion-header">
+              const productos = grupos[tipo];
 
-                <h2>
-                  <FaPlaystation />
-                  Juegos de PlayStation 5
-                </h2>
+              if (productos.length === 0) return null;
 
-                <span className="carrito-neon-contador">
-                  {cartCount} juegos
-                </span>
+              const Icono = categoria.icono;
 
-              </div>
+              return (
+                <div
+                  key={tipo}
+                  className="carrito-neon-seccion"
+                  style={{ marginBottom: "25px" }}
+                >
 
-              <div className="carrito-neon-lista">
+                  {/* CABECERA DE CATEGORÍA */}
 
-                {itemsPagina.map((juego) => (
+                  <div className="carrito-neon-seccion-header">
 
-                  <div
-                    key={`ps5-${juego.id}`}
-                    className="carrito-neon-item"
-                  >
+                    <h2>
+                      <Icono />
+                      {categoria.nombre}
+                    </h2>
 
-                    {/* PORTADA */}
-
-                    <Link
-                      to={`/ps5/${juego.id}`}
-                      className="carrito-neon-portada"
-                    >
-
-                      {juego.portada ? (
-
-                        <img
-                          src={juego.portada}
-                          alt={juego.nombre}
-                          loading="lazy"
-                        />
-
-                      ) : (
-
-                        <div className="carrito-neon-sin-portada">
-                          <FaGamepad />
-                        </div>
-
-                      )}
-
-                    </Link>
-
-                    {/* INFORMACIÓN */}
-
-                    <div className="carrito-neon-item-info">
-
-                      <Link
-                        to={`/ps5/${juego.id}`}
-                        className="carrito-neon-item-nombre"
-                      >
-                        {juego.nombre}
-                      </Link>
-
-                      <div className="carrito-neon-item-plataforma">
-                        <FaPlaystation />
-                        PlayStation 5
-                      </div>
-
-                      {juego.anno && (
-                        <span className="carrito-neon-item-anno">
-                          Lanzamiento: {juego.anno}
-                        </span>
-                      )}
-
-                      <span className="carrito-neon-item-estado">
-                        <FaCheckCircle />
-                        Añadido al pedido
-                      </span>
-
-                    </div>
-
-                    {/* BOTÓN ELIMINAR */}
-
-                    <button
-                      type="button"
-                      className="carrito-neon-eliminar"
-                      onClick={() => eliminarItem(juego)}
-                      title="Eliminar del carrito"
-                      aria-label={`Eliminar ${juego.nombre}`}
-                    >
-                      <FaTrash />
-                    </button>
+                    <span className="carrito-neon-contador">
+                      {
+                        cartItems.filter(
+                          (item) => item.tipo === tipo
+                        ).length
+                      }{" "}
+                      productos
+                    </span>
 
                   </div>
 
-                ))}
+                  {/* ==================================
+                      LISTADO DE PRODUCTOS
+                  ================================== */}
 
-              </div>
+                  <div className="carrito-neon-lista">
 
-            </div>
+                    {productos.map((producto) => {
+
+                      const ruta =
+                        `${categoria.ruta}/${producto.id}`;
+
+                      return (
+                        <div
+                          key={`${tipo}-${producto.id}`}
+                          className="carrito-neon-item"
+                        >
+
+                          {/* FOTO */}
+
+                          <Link
+                            to={ruta}
+                            className="carrito-neon-portada"
+                          >
+
+                            {producto.portada ? (
+                              <img
+                                src={producto.portada}
+                                alt={producto.nombre}
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="carrito-neon-sin-portada">
+                                <Icono />
+                              </div>
+                            )}
+
+                          </Link>
+
+                          {/* INFORMACIÓN */}
+
+                          <div className="carrito-neon-item-info">
+
+                            <Link
+                              to={ruta}
+                              className="carrito-neon-item-nombre"
+                            >
+                              {producto.nombre}
+                            </Link>
+
+                            <div className="carrito-neon-item-plataforma">
+                              <Icono />
+                              {categoria.nombre}
+                            </div>
+
+                            {/* AÑO SOLO PARA PS5 */}
+
+                            {tipo === "ps5" && producto.anno && (
+                              <span className="carrito-neon-item-anno">
+                                Lanzamiento: {producto.anno}
+                              </span>
+                            )}
+
+                            <span className="carrito-neon-item-estado">
+                              <FaCheckCircle />
+                              Añadido al pedido
+                            </span>
+
+                          </div>
+
+                          {/* ELIMINAR */}
+
+                          <button
+                            type="button"
+                            className="carrito-neon-eliminar"
+                            onClick={() => eliminarItem(producto)}
+                            title="Eliminar del carrito"
+                            aria-label={`Eliminar ${producto.nombre}`}
+                          >
+                            <FaTrash />
+                          </button>
+
+                        </div>
+                      );
+                    })}
+
+                  </div>
+
+                </div>
+              );
+            })}
 
             {/* ======================================
                 PAGINACIÓN

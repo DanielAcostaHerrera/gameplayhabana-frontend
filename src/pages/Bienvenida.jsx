@@ -10,7 +10,7 @@ export default function Bienvenida() {
           <div className="bienvenida-hero-logo">
             <img src="/logo.png" alt="Gameplay Habana" />
             <span className="bienvenida-hero-tagline">
-              La tendencia en Cuba
+              LA TENDENCIA EN CUBA
             </span>
           </div>
 

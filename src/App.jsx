@@ -2,16 +2,41 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Header from "./components/Header";
 
+// ==========================================
+// PÁGINAS GENERALES
+// ==========================================
+
 import Bienvenida from "./pages/Bienvenida";
+import CarritoView from "./pages/CarritoView";
+
+// ==========================================
+// PÁGINAS PS5
+// ==========================================
+
 import CatalogoPS5 from "./pages/CatalogoPS5";
 import JuegoDetalles from "./pages/JuegoDetalles";
 import InsertarJuego from "./pages/InsertarJuego";
 import EditarJuego from "./pages/EditarJuego";
-import InfoNegocio from "./pages/InfoNegocio";
-import CarritoView from "./pages/CarritoView";
+
+// ==========================================
+// PÁGINAS ACCESORIOS
+// ==========================================
+
+import CatalogoAccesorios from "./pages/CatalogoAccesorios";
+import AccesorioDetalles from "./pages/AccesorioDetalles";
+import InsertarAccesorio from "./pages/InsertarAccesorio";
+import EditarAccesorio from "./pages/EditarAccesorio";
+
+// ==========================================
+// PROVIDERS
+// ==========================================
 
 import { AuthProvider } from "./AuthContext";
 import { CartProvider } from "./context/CartProvider";
+
+// ==========================================
+// NOTIFICACIONES
+// ==========================================
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -36,14 +61,18 @@ function AppContent() {
 
             <Routes>
 
-              {/* INICIO */}
+              {/* ==================================
+                  INICIO
+              ================================== */}
 
               <Route
                 path="/"
                 element={<Bienvenida />}
               />
 
-              {/* CATÁLOGO PS5 */}
+              {/* ==================================
+                  CATÁLOGO PS5
+              ================================== */}
 
               <Route
                 path="/ps5"
@@ -79,20 +108,53 @@ function AppContent() {
                 }
               />
 
-              {/* CARRITO */}
+              {/* ==================================
+                  CATÁLOGO ACCESORIOS
+              ================================== */}
+
+              <Route
+                path="/accesorios"
+                element={
+                  <CatalogoAccesorios showToast={showToast} />
+                }
+              />
+
+              {/* INSERTAR ACCESORIO */}
+
+              <Route
+                path="/accesorios/nuevo"
+                element={
+                  <InsertarAccesorio showToast={showToast} />
+                }
+              />
+
+              {/* DETALLES DEL ACCESORIO */}
+
+              <Route
+                path="/accesorios/:id"
+                element={
+                  <AccesorioDetalles showToast={showToast} />
+                }
+              />
+
+              {/* EDITAR ACCESORIO */}
+
+              <Route
+                path="/accesorios/:id/editar"
+                element={
+                  <EditarAccesorio showToast={showToast} />
+                }
+              />
+
+              {/* ==================================
+                  CARRITO
+              ================================== */}
 
               <Route
                 path="/carrito"
                 element={
                   <CarritoView showToast={showToast} />
                 }
-              />
-
-              {/* INFORMACIÓN DEL NEGOCIO */}
-
-              <Route
-                path="/info-negocio"
-                element={<InfoNegocio />}
               />
 
             </Routes>

@@ -7,6 +7,7 @@ const CONSOLAS = [
   { id: "ps4", nombre: "PlayStation 4", icono: "🎮", ruta: "/catalogo-juegos?consola=ps4" },
   { id: "switch", nombre: "Nintendo Switch", icono: "🎮", ruta: "/catalogo-juegos?consola=switch" },
   { id: "pc", nombre: "PC", icono: "💻", ruta: "/catalogo-juegos?consola=pc" },
+  { id: "accesorios", nombre: "Accesorios", icono: "🛍️", ruta: "/accesorios" },
 ];
 
 export default function MenuDesplegable({ onClose, onLogin }) {

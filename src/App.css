@@ -3051,3 +3051,14 @@ body {
 
   fill: currentColor;
 }
+
+/* PRECIO EN TARJETAS DE ACCESORIOS */
+
+.accesorio-card-precio {
+  color: #00e5ff;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  margin: 8px 0 15px;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+}

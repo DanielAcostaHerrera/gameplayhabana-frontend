@@ -8,6 +8,7 @@ import {
   FaHome,
   FaCog,
   FaShoppingCart,
+  FaShoppingBag,
   FaUser,
   FaLock,
   FaBars,
@@ -20,7 +21,7 @@ import {
 } from "react-icons/fa";
 
 // ==========================================
-// CONSOLAS
+// CONSOLAS Y ACCESORIOS
 // ==========================================
 
 const CONSOLAS = [
@@ -54,6 +55,12 @@ const CONSOLAS = [
     icono: FaDesktop,
     ruta: "/catalogo-juegos?consola=pc",
   },
+  {
+    id: "accesorios",
+    nombre: "Accesorios",
+    icono: FaShoppingBag,
+    ruta: "/accesorios",
+  },
 ];
 
 // ==========================================
@@ -82,7 +89,7 @@ function IconoCarrito({ className = "" }) {
 }
 
 // ==========================================
-// HEADER
+// HEADER PRINCIPAL
 // ==========================================
 
 export default function Header() {
@@ -91,7 +98,6 @@ export default function Header() {
   const [serviciosAbierto, setServiciosAbierto] = useState(false);
 
   const auth = useAuth();
-
   const { cartItems } = useCart();
 
   const navigate = useNavigate();
@@ -168,7 +174,7 @@ export default function Header() {
             </span>
 
             <span className="header-logo-tagline">
-              La tendencia en Cuba
+              LA TENDENCIA EN CUBA
             </span>
 
           </span>
@@ -195,11 +201,7 @@ export default function Header() {
 
           {/* SERVICIOS */}
 
-          <div
-            className="header-servicios"
-            onMouseEnter={() => setServiciosAbierto(true)}
-            onMouseLeave={() => setServiciosAbierto(false)}
-          >
+          <div className="header-servicios">
 
             <button
               type="button"
@@ -223,7 +225,6 @@ export default function Header() {
             </button>
 
             {serviciosAbierto && (
-
               <div className="header-dropdown">
 
                 {CONSOLAS.map((c) => {
@@ -237,14 +238,12 @@ export default function Header() {
                       onClick={() => go(c.ruta)}
                     >
                       <Icono className="header-dropdown-icono" />
-
                       <span>{c.nombre}</span>
                     </button>
                   );
                 })}
 
               </div>
-
             )}
 
           </div>
@@ -257,15 +256,13 @@ export default function Header() {
             type="button"
             className="header-link header-link-btn"
             onClick={() => go("/carrito")}
-            aria-label={`Carrito, ${cantidadCarrito} juegos`}
+            aria-label={`Carrito, ${cantidadCarrito} productos`}
           >
-
             <IconoCarrito className="header-link-icono" />
 
             <span className="header-link-texto">
               Carrito
             </span>
-
           </button>
 
           {/* ======================================
@@ -283,7 +280,6 @@ export default function Header() {
               }
             }}
           >
-
             {auth.isLogged ? (
               <FaLock className="header-link-icono" />
             ) : (
@@ -295,7 +291,6 @@ export default function Header() {
                 ? "Cerrar sesión"
                 : "Iniciar sesión"}
             </span>
-
           </button>
 
         </nav>
@@ -322,7 +317,6 @@ export default function Header() {
       ====================================== */}
 
       {menuAbierto && (
-
         <div
           className="menu-overlay"
           role="dialog"
@@ -337,7 +331,6 @@ export default function Header() {
             }
           }}
         >
-
           <div
             className="menu-panel"
             ref={menuRef}
@@ -346,7 +339,6 @@ export default function Header() {
             {/* CABECERA */}
 
             <div className="menu-cabecera">
-
               <img
                 src="/logo.png"
                 alt="Gameplay Habana"
@@ -358,9 +350,8 @@ export default function Header() {
               </span>
 
               <span className="menu-tagline">
-                La tendencia en Cuba
+                LA TENDENCIA EN CUBA
               </span>
-
             </div>
 
             {/* ======================================
@@ -372,7 +363,6 @@ export default function Header() {
               className="menu-btn menu-btn-verde"
               onClick={() => go("/")}
             >
-
               <span
                 className="menu-btn-icono"
                 aria-hidden="true"
@@ -383,7 +373,6 @@ export default function Header() {
               <span className="menu-btn-texto">
                 Gameplay Habana
               </span>
-
             </button>
 
             {/* ======================================
@@ -400,7 +389,6 @@ export default function Header() {
                 }
                 aria-expanded={serviciosAbierto}
               >
-
                 <span
                   className="menu-btn-icono"
                   aria-hidden="true"
@@ -417,11 +405,9 @@ export default function Header() {
                     serviciosAbierto ? " abierta" : ""
                   }`}
                 />
-
               </button>
 
               {serviciosAbierto && (
-
                 <div className="menu-servicios-lista">
 
                   {CONSOLAS.map((consola) => {
@@ -434,7 +420,6 @@ export default function Header() {
                         className="menu-consola"
                         onClick={() => go(consola.ruta)}
                       >
-
                         <span
                           className="menu-consola-icono"
                           aria-hidden="true"
@@ -449,13 +434,11 @@ export default function Header() {
                         <FaChevronRight
                           className="menu-consola-flecha"
                         />
-
                       </button>
                     );
                   })}
 
                 </div>
-
               )}
 
             </div>
@@ -468,9 +451,8 @@ export default function Header() {
               type="button"
               className="menu-btn menu-btn-verde"
               onClick={() => go("/carrito")}
-              aria-label={`Mi Carrito, ${cantidadCarrito} juegos`}
+              aria-label={`Mi Carrito, ${cantidadCarrito} productos`}
             >
-
               <span
                 className="menu-btn-icono"
                 aria-hidden="true"
@@ -481,7 +463,6 @@ export default function Header() {
               <span className="menu-btn-texto">
                 Mi Carrito
               </span>
-
             </button>
 
             {/* ======================================
@@ -501,7 +482,6 @@ export default function Header() {
                 }
               }}
             >
-
               <span
                 className="menu-btn-icono"
                 aria-hidden="true"
@@ -518,13 +498,10 @@ export default function Header() {
                   ? "Cerrar sesión"
                   : "Iniciar sesión"}
               </span>
-
             </button>
 
           </div>
-
         </div>
-
       )}
 
       {/* ======================================
