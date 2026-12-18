@@ -45,6 +45,7 @@ export default function Paginacion({ page, totalPages, onPageChange }) {
       <div className="paginacion-botones">
         {page > 1 && (
           <button
+            type="button"
             className="paginacion-btn paginacion-btn-nav"
             onClick={() => onPageChange(page - 1)}
             aria-label="Página anterior"
@@ -62,6 +63,7 @@ export default function Paginacion({ page, totalPages, onPageChange }) {
               {showEllipsis && <span className="paginacion-ellipsis">…</span>}
 
               <button
+                type="button"
                 className={
                   "paginacion-btn" +
                   (p === page ? " paginacion-btn-activo" : "")
@@ -77,6 +79,7 @@ export default function Paginacion({ page, totalPages, onPageChange }) {
 
         {page < totalPages && (
           <button
+            type="button"
             className="paginacion-btn paginacion-btn-nav"
             onClick={() => onPageChange(page + 1)}
             aria-label="Página siguiente"
@@ -113,7 +116,11 @@ export default function Paginacion({ page, totalPages, onPageChange }) {
           aria-label="Ingresar número de página"
         />
 
-        <button className="paginacion-btn paginacion-btn-ir" onClick={handleGo}>
+        <button
+          type="button"
+          className="paginacion-btn paginacion-btn-ir"
+          onClick={handleGo}
+        >
           Ir
         </button>
       </div>

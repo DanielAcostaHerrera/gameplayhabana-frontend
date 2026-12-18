@@ -1,49 +1,91 @@
-import { Link } from "react-router-dom";
-
-const catalogos = [
-  {
-    id: "ps5",
-    nombre: "PlayStation 5",
-    detalle:
-      "Explora el catálogo completo de juegos para PS5: portadas, año de lanzamiento y sinopsis de cada título.",
-    to: "/ps5",
-  },
-];
-
 export default function Bienvenida() {
   return (
-    <section className="bienvenida">
-      <div className="bienvenida-logo">
-        <img src="/logo.png" alt="Gameplay Habana" />
+    <section className="bienvenida-hero">
+      <div className="bienvenida-hero-fondo" aria-hidden="true">
+        <img src="/bienvenida-hero.png" alt="" />
       </div>
 
-      <h1>Gameplay Habana</h1>
-
-      <p className="bienvenida-texto">
-        ¡Bienvenidos a GamePlay Habana! Somos una tienda especializada en
-        videojuegos, tecnología y entretenimiento digital, con más de 15 años
-        de experiencia en la industria.
-      </p>
-
-      <p className="bienvenida-texto">
-        Somos pioneros en ofrecer soluciones para los amantes de los videojuegos
-        en Cuba, con un amplio catálogo de títulos para PC y consolas, desde los
-        clásicos más recordados hasta los últimos estrenos.
-      </p>
-
-      <div className="catalogos-entrada">
-        {catalogos.map((catalogo) => (
-          <Link key={catalogo.id} to={catalogo.to} className="catalogo-entrada">
-            <span className="catalogo-entrada-consola">
-              <span className="catalogo-entrada-icono" aria-hidden="true">
-                🎮
-              </span>
-              {catalogo.nombre}
+      <div className="bienvenida-hero-contenido">
+        <div className="bienvenida-col-izq">
+          <div className="bienvenida-hero-logo">
+            <img src="/logo.png" alt="Gameplay Habana" />
+            <span className="bienvenida-hero-tagline">
+              La tendencia en Cuba
             </span>
-            <span className="catalogo-entrada-detalle">{catalogo.detalle}</span>
-            <span className="catalogo-entrada-accion">Entrar al catálogo →</span>
-          </Link>
-        ))}
+          </div>
+
+          <h1 className="bienvenida-hero-titulo">
+            ¡Bienvenidos a <span>GamePlay Habana!</span>
+          </h1>
+
+          <p className="bienvenida-hero-parrafo">
+            Somos una tienda especializada en{" "}
+            <strong>videojuegos, tecnología y entretenimiento digital</strong>,
+            con más de <strong>15 años</strong> de experiencia en la industria.
+          </p>
+
+          <p className="bienvenida-hero-parrafo">
+            Somos pioneros en ofrecer soluciones para los amantes de los
+            videojuegos en Cuba, con un amplio catálogo de títulos para{" "}
+            <strong>PC y consolas</strong>, desde los clásicos más recordados
+            hasta los últimos estrenos.
+          </p>
+
+          <p className="bienvenida-hero-slogan">
+            ¡Tu pasión, <span>nuestra misión!</span>
+          </p>
+
+          <div className="bienvenida-contacto">
+            <div className="contacto-item">
+              <span className="contacto-icono" aria-hidden="true">📍</span>
+              <div>
+                <span className="contacto-etiqueta">Nuestra Dirección:</span>
+                <span className="contacto-valor">
+                  Calle 76 entre 23 y 25, #2306
+                  <br />
+                  Apartamento 2, Playa Buena Vista
+                </span>
+              </div>
+            </div>
+
+            <div className="contacto-item">
+              <span className="contacto-icono" aria-hidden="true">✉️</span>
+              <div>
+                <span className="contacto-etiqueta">Correo Electrónico:</span>
+                <span className="contacto-valor">gameplayhabana@gmail.com</span>
+              </div>
+            </div>
+
+            <div className="contacto-item">
+              <span className="contacto-icono" aria-hidden="true">💬</span>
+              <div>
+                <span className="contacto-etiqueta">WhatsApp / Teléfono:</span>
+                <span className="contacto-valor contacto-valor-grande">
+                  +53 53158417
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bienvenida-sellos">
+            <div className="sello">
+              <span aria-hidden="true">🛡️</span>
+              <span>Calidad Garantizada</span>
+            </div>
+            <div className="sello">
+              <span aria-hidden="true">⚡</span>
+              <span>Soporte Técnico</span>
+            </div>
+            <div className="sello">
+              <span aria-hidden="true">🚀</span>
+              <span>Actualizados al Momento</span>
+            </div>
+            <div className="sello">
+              <span aria-hidden="true">🤝</span>
+              <span>Los Mejores Servicios</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
